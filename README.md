@@ -13,5 +13,3 @@ filtrer, gérer les comptes, surveiller, sécuriser.
 
 Chaque dossier contient les étapes pour refaire le labo et les points à retenir.
 Tout tourne dans un environnement de test isolé, avec des données fictives.
-
-Labos construits avec l'aide d'une IA (Claude).
