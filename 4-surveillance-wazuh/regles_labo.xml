@@ -1,0 +1,11 @@
+<!-- Ma règle : une attaque par force brute sur SSH devient une alerte critique -->
+<group name="labo,sshd,">
+  <rule id="100100" level="13" frequency="6" timeframe="60" ignore="60">
+    <if_matched_group>authentication_failed</if_matched_group>
+    <same_source_ip />
+    <description>LABO : force brute SSH depuis $(srcip)</description>
+    <mitre>
+      <id>T1110</id>
+    </mitre>
+  </rule>
+</group>

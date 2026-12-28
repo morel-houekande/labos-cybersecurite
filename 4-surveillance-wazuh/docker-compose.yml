@@ -1,0 +1,17 @@
+# manager : le cerveau de Wazuh, il reçoit les journaux et crée les alertes
+# serveur : une machine surveillée (SSH + agent Wazuh)
+# attaquant : une machine qui essaie des mots de passe au hasard
+services:
+  manager:
+    image: wazuh/wazuh-manager:4.14.1
+    hostname: manager
+    volumes:
+      - ./regles_labo.xml:/wazuh-config-mount/etc/rules/local_rules.xml:ro
+  serveur:
+    build: ./serveur
+    hostname: serveur
+    depends_on: [manager]
+  attaquant:
+    image: alpine:3.20
+    hostname: attaquant
+    command: sh -c "apk add --no-cache openssh-client sshpass >/dev/null && sleep infinity"

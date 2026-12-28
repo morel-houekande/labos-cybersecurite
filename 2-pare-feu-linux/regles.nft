@@ -1,0 +1,27 @@
+#!/usr/sbin/nft -f
+# Règles du pare-feu : tout est interdit, sauf ce qui est autorisé ici.
+flush ruleset
+
+table inet filtre {
+    chain transit {
+        type filter hook forward priority 0; policy drop;
+
+        # Les réponses aux connexions déjà acceptées
+        ct state established,related accept
+
+        # Le site web est public
+        ip daddr 10.0.2.2 tcp dport 80 ct state new accept
+
+        # Tout le reste est compté, puis bloqué
+        counter drop comment "trafic bloque"
+    }
+
+    chain entree {
+        type filter hook input priority 0; policy drop;
+
+        # Personne ne se connecte au pare-feu lui-même
+        iif lo accept
+        ct state established,related accept
+        counter drop comment "acces au pare-feu bloque"
+    }
+}

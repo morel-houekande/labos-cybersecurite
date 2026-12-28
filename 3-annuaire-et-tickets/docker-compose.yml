@@ -1,0 +1,26 @@
+# Outil de tickets GLPI et sa base de données (mots de passe de labo uniquement)
+services:
+  base:
+    image: mariadb:11
+    environment:
+      MARIADB_ROOT_PASSWORD: labo-root
+      MARIADB_DATABASE: glpi
+      MARIADB_USER: glpi
+      MARIADB_PASSWORD: labo-glpi
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      retries: 30
+  glpi:
+    image: glpi/glpi:latest
+    depends_on:
+      base:
+        condition: service_healthy
+    environment:
+      GLPI_DB_HOST: base
+      GLPI_DB_PORT: 3306
+      GLPI_DB_NAME: glpi
+      GLPI_DB_USER: glpi
+      GLPI_DB_PASSWORD: labo-glpi
+    ports:
+      - "127.0.0.1:8090:80"
