@@ -46,8 +46,11 @@ Puis Ctrl+C dans le terminal B.
 - **HTTP contre HTTPS :** HTTP envoie tout en texte lisible, donc n'importe qui
   sur le trajet peut lire le mot de passe. HTTPS chiffre l'échange : on voit
   qu'il y a du trafic, mais pas son contenu.
-- **Ce qui trahit un scan de ports :** une seule adresse envoie des SYN vers
-  beaucoup de ports différents en peu de temps. Un visiteur normal n'en vise
-  qu'un ou deux. Le script donne l'alerte à partir de 15 ports.
-- **La limite du script :** un attaquant très lent, ou qui utilise
-  plusieurs adresses, pourrait passer sous ce seuil.
+- **Ce qui trahit un scan de ports :** une seule adresse envoie des demandes de
+  connexion (SYN) vers beaucoup de ports différents de la même machine. Un
+  visiteur normal n'en vise qu'un ou deux. Le script donne l'alerte à partir de
+  15 ports.
+- **Les limites du script :** il compte les ports sur toute la capture, sans
+  tenir compte du temps. Un attaquant passe inaperçu s'il vise moins de 15 ports,
+  s'il répartit le scan entre plusieurs adresses, ou s'il est assez lent pour
+  s'étaler sur plusieurs captures.
